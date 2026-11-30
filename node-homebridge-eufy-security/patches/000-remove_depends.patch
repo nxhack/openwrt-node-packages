@@ -1,10 +1,12 @@
 --- a/package.json
 +++ b/package.json
-@@ -44,7 +44,6 @@
+@@ -44,8 +44,7 @@
+   ],
    "dependencies": {
-     "@homebridge/plugin-ui-utils": "^2.2.5",
-     "eufy-security-client": "^4.1.1-1",
--    "ffmpeg-for-homebridge": "2.2.2",
-     "pick-port": "^2.2.1",
-     "rotating-file-stream": "^3.2.9",
-     "tar": "^7.5.20",
+     "@homebridge/plugin-ui-utils": "^2.3.0",
+-    "@mega-yfue/eufy-sdk": "0.6.0-beta.49",
+-    "ffmpeg-for-homebridge": "2.2.2"
++    "@mega-yfue/eufy-sdk": "0.6.0-beta.49"
+   },
+   "devDependencies": {
+     "@homebridge/hap-nodejs": "2.3.0",
