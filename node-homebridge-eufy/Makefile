@@ -5,14 +5,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NPM_SCOPE:=homebridge-plugins
-PKG_NPM_NAME:=homebridge-eufy-security
+PKG_NPM_NAME:=homebridge-eufy
 PKG_NAME:=node-$(PKG_NPM_NAME)
 PKG_VERSION:=5.0.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)/-/
-PKG_HASH:=c2176087998372eb42bf5465002bdcf32dff075cddab043cbea4f2a0a112b49c
+PKG_HASH:=04345c9743ca1784a2128f1d6465cb4e13ae25c8922662b2f3e398edfb813974
 
 PKG_MAINTAINER:=Hirokazu MORIKAWA <morikw2@gmail.com>
 PKG_LICENSE:=Apache-2.0
@@ -24,17 +24,17 @@ PKG_BUILD_FLAGS:=no-mips16
 
 include $(INCLUDE_DIR)/package.mk
 
-define Package/node-homebridge-eufy-security
+define Package/node-homebridge-eufy
   SUBMENU:=Node.js
   SECTION:=lang
   CATEGORY:=Languages
   TITLE:=Control Eufy Security from homebridge
-  URL:=https://www.npmjs.com/package/@homebridge-plugins/homebridge-eufy-security
+  URL:=https://www.npmjs.com/package/@homebridge-plugins/homebridge-eufy
   DEPENDS:=+node +node-homebridge +node-ffmpeg-for-homebridge
 endef
 
-define Package/node-homebridge-eufy-security/description
- Homebridge plugin to control certain Eufy Security devices.
+define Package/node-homebridge-eufy/description
+ Bring verified eufy device capabilities into Apple Home through Homebridge.
 endef
 
 TAR_OPTIONS+= --strip-components 1
@@ -60,7 +60,7 @@ define Build/Compile
 	rm -rf $(PKG_BUILD_DIR)/node_modules/@homebridge/camera-utils/node_modules/ffmpeg-for-homebridge
 endef
 
-define Package/node-homebridge-eufy-security/install
+define Package/node-homebridge-eufy/install
 	$(INSTALL_DIR) $(1)/usr/lib/node/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)
 	$(CP) $(PKG_BUILD_DIR)/{package.json,LICENSE} \
 		$(1)/usr/lib/node/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)/
@@ -73,18 +73,18 @@ define Package/node-homebridge-eufy-security/install
 		$(1)/usr/lib/node_modules/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)
 endef
 
-define Package/homebridge-eufy-security/preinst
+define Package/homebridge-eufy/preinst
 #!/bin/sh
-rm -rf /usr/lib/node_modules/homebridge-eufy-security || true
-rm -rf /usr/lib/node/homebridge-eufy-security || true
+rm -rf /usr/lib/node_modules/homebridge-eufy || true
+rm -rf /usr/lib/node/homebridge-eufy || true
 endef
 
-define Package/node-homebridge-eufy-security/postrm
+define Package/node-homebridge-eufy/postrm
 #!/bin/sh
-rm /usr/lib/node_modules/@homebridge-plugins/homebridge-eufy-security || true
-rm -rf /usr/lib/node/@homebridge-plugins/homebridge-eufy-security || true
+rm /usr/lib/node_modules/@homebridge-plugins/homebridge-eufy || true
+rm -rf /usr/lib/node/@homebridge-plugins/homebridge-eufy || true
 rmdir /usr/lib/node_modules/@homebridge-plugins || true
 rmdir /usr/lib/node/@homebridge-plugins || true
 endef
 
-$(eval $(call BuildPackage,node-homebridge-eufy-security))
+$(eval $(call BuildPackage,node-homebridge-eufy))
