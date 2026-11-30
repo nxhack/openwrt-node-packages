@@ -80,7 +80,6 @@ define Package/node-homebridge/install
 	$(LN) ./main/node_modules/@matter/general $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/model $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/node $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
-	$(LN) ./main/node_modules/@matter/nodejs $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/protocol $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/types $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 endef
