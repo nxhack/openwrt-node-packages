@@ -66,7 +66,7 @@ define Package/node-homebridge-eufy-security/install
 		$(1)/usr/lib/node/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)/
 	$(CP) $(PKG_BUILD_DIR)/{*.md,*.json} \
 		$(1)/usr/lib/node/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)/
-	$(CP) $(PKG_BUILD_DIR)/{dist,homebridge-ui,media,node_modules} \
+	$(CP) $(PKG_BUILD_DIR)/{dist,homebridge-ui,i18n,media,node_modules} \
 		$(1)/usr/lib/node/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)/
 	$(INSTALL_DIR) $(1)/usr/lib/node_modules/@$(PKG_NPM_SCOPE)
 	$(LN) ../../node/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME) \
