@@ -6,12 +6,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NPM_NAME:=zwave-js-ui
 PKG_NAME:=node-$(PKG_NPM_NAME)
-PKG_VERSION:=11.25.2
+PKG_VERSION:=11.27.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
-PKG_HASH:=12be71fae1885c910046115ac3cd701f3069d011f68878288e72e1b410bfc5d3
+PKG_HASH:=f0880acff3d1f8c52d0a403698ade6ac99f48177b6d89f061bb97e10b73fc64b
 
 PKG_MAINTAINER:=David Woodhouse <dwmw2@infradead.org>
 PKG_LICENSE:=MIT
@@ -64,6 +64,7 @@ define Build/Compile
 	rm -rf $(PKG_BUILD_DIR)/node_modules/archiver/node_modules/bare-os/prebuilds
 	rm -rf $(PKG_BUILD_DIR)/node_modules/archiver/node_modules/bare-fs/prebuilds
 	rm -rf $(PKG_BUILD_DIR)/node_modules/archiver/node_modules/bare-path/prebuilds
+	rm -rf $(PKG_BUILD_DIR)/node_modules/archiver/node_modules/bare-buffer/prebuilds
 	rm -rf $(PKG_BUILD_DIR)/node_modules/zwave-js/node_modules/@serialport/bindings-cpp/prebuilds
 	rm -rf $(PKG_BUILD_DIR)/node_modules/zwave-js/node_modules/@serialport/bindings-cpp/src
 	rm -rf $(PKG_BUILD_DIR)/node_modules/zwave-js/node_modules/moment/min
