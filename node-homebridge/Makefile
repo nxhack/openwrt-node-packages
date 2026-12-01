@@ -6,12 +6,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NPM_NAME:=homebridge
 PKG_NAME:=node-$(PKG_NPM_NAME)
-PKG_VERSION:=2.5.0
+PKG_VERSION:=2.5.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
-PKG_HASH:=96af1b102c5f4cae50e26ffb68bba20abdbd5114502ecb4730c636ed5e02db2f
+PKG_HASH:=938c92ab7562dc2572ce893753308e76e86484d17a05392ef3764b2a5cafc57e
 
 PKG_BUILD_DEPENDS:=node/host
 PKG_BUILD_FLAGS:=no-mips16
@@ -80,7 +80,6 @@ define Package/node-homebridge/install
 	$(LN) ./main/node_modules/@matter/general $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/model $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/node $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
-	$(LN) ./main/node_modules/@matter/nodejs $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/protocol $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 	$(LN) ./main/node_modules/@matter/types $(1)/usr/lib/node/$(PKG_NPM_NAME)/node_modules/@matter/
 endef
