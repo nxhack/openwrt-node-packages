@@ -9,7 +9,7 @@
      type: [
        'silent',
        'error',
-@@ -2403,7 +2403,7 @@ const definitions = {
+@@ -2408,7 +2408,7 @@ const definitions = {
      flatten,
    }),
    'strict-ssl': new Definition('strict-ssl', {
