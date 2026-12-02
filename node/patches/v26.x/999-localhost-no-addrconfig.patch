@@ -13,7 +13,7 @@ Forwarded: https://github.com/nodejs/node/issues/33816
  //
  // Permission is hereby granted, free of charge, to any person obtaining a
  // copy of this software and associated documentation files (the
-@@ -1806,13 +1807,6 @@ function lookupAndConnect(self, options)
+@@ -1808,13 +1809,6 @@ function lookupAndConnect(self, options)
      hints: options.hints || 0,
    };
  
@@ -26,4 +26,4 @@ Forwarded: https://github.com/nodejs/node/issues/33816
 -
    debug('connect: find host', host);
    debug('connect: dns options', dnsopts);
-   self._host = host;
+   const lookup = options.lookup || dns.lookup;
