@@ -13,12 +13,13 @@ PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
 PKG_HASH:=851e81794eb882b143fd75588893047c2c8cf7551633d27015743fe9fb01f1f9
 
-PKG_BUILD_DEPENDS:=node/host node-clean-modules/host
-PKG_BUILD_FLAGS:=no-mips16
-
 PKG_MAINTAINER:=Hirokazu MORIKAWA <morikw2@gmail.com>
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
+
+PKG_BUILD_DEPENDS:=node/host node-clean-modules/host
+PKG_BUILD_PARALLEL:=0
+PKG_BUILD_FLAGS:=no-mips16
 
 include $(INCLUDE_DIR)/package.mk
 
