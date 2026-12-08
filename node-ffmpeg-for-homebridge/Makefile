@@ -18,6 +18,7 @@ PKG_LICENSE:=none
 PKG_LICENSE_FILES:=
 
 PKG_BUILD_DEPENDS:=node/host
+PKG_BUILD_PARALLEL:=0
 
 include $(INCLUDE_DIR)/package.mk
 
