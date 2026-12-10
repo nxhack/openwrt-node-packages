@@ -57,7 +57,7 @@ define Build/Compile
 	npm_config_nodedir=$(STAGING_DIR)/usr/ \
 	$(if $(CONFIG_NODEJS_NPM_KEEP_CACHE), npm_config_cache=$(NPM_CACHE_DIR)/npm-cache-$(PKG_NPM_NAME),npm_config_cache=$(TMP_DIR)/npm-cache-$(TMPNPM)) \
 	npm install --prefer-offline --no-audit --global-style --install-strategy=shallow --no-save --omit=dev --no-package-lock --omit=optional --no-optional --prefer-dedupe
-	clean-modules -y -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" "!**/*.png" \
+	clean-modules -y -s -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" "!**/*.png" \
 		"!**/*.gif" "!**/*.bmp" "!**/*.ico" "!**/*.webp" "!**/example/" "!**/examples/" \
 		"**/*.map" "**/*.map.js" "**/*.ts" "**/*.tsx" "**/*.cts" "**/*.mts"
 	rm -rf $(TMP_DIR)/npm-cache-$(TMPNPM)
