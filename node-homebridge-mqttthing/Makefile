@@ -56,7 +56,7 @@ define Build/Compile
 	rm -rf $(TMP_DIR)/npm-cache-$(TMPNPM)
 	rm -f $(PKG_BUILD_DIR)/node_modules/.package-lock.json
 	find $(PKG_BUILD_DIR)/node_modules -type d -empty -print0 | xargs -0 -r rmdir || true
-	clean-modules -y -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" \
+	clean-modules -y -s -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" \
 		"!**/*.png" "!**/*.gif" "!**/*.bmp" "!**/*.ico" "!**/*.webp" \
 		"**/*.map" "**/*.map.js" "**/*.ts" "**/*.tsx" "**/*.cts" "**/*.mts"
 endef
