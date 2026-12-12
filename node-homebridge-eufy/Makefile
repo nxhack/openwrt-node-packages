@@ -8,7 +8,7 @@ PKG_NPM_SCOPE:=homebridge-plugins
 PKG_NPM_NAME:=homebridge-eufy
 PKG_NAME:=node-$(PKG_NPM_NAME)
 PKG_VERSION:=5.0.0
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/@$(PKG_NPM_SCOPE)/$(PKG_NPM_NAME)/-/
@@ -58,7 +58,10 @@ define Build/Compile
 	rm -f $(PKG_BUILD_DIR)/node_modules/.package-lock.json
 	find $(PKG_BUILD_DIR)/node_modules -type d -empty -print0 | xargs -0 -r rmdir || true
 	rm -rf $(PKG_BUILD_DIR)/node_modules/@homebridge/camera-utils/node_modules/ffmpeg-for-homebridge
-	clean-modules -y -s -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" \
+	clean-modules -y -s -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" "!**/*.svg" \
+		"!**/*.png" "!**/*.gif" "!**/*.bmp" "!**/*.ico" "!**/*.webp" \
+		"**/*.map" "**/*.map.js" "**/*.ts" "**/*.tsx" "**/*.cts" "**/*.mts"
+	clean-modules -y -s -D $(PKG_BUILD_DIR)/dist "!**/*.@(jpg|jpeg)" "!**/*.svg" \
 		"!**/*.png" "!**/*.gif" "!**/*.bmp" "!**/*.ico" "!**/*.webp" \
 		"**/*.map" "**/*.map.js" "**/*.ts" "**/*.tsx" "**/*.cts" "**/*.mts"
 endef
