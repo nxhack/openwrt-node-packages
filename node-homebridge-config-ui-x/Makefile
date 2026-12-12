@@ -65,9 +65,12 @@ define Build/Compile
 	rm -f $(PKG_BUILD_DIR)/node_modules/.package-lock.json
 	find $(PKG_BUILD_DIR)/node_modules -type d -empty -print0 | xargs -0 -r rmdir || true
 	rm -rf $(PKG_BUILD_DIR)/node_modules/./fastify/node_modules/ajv/lib
-	clean-modules -y -s -D $(PKG_BUILD_DIR)/node_modules "!**/*.png" "**/*.d.ts" "**/@types/**" \
+	clean-modules -y -s -D $(PKG_BUILD_DIR)/node_modules "!**/*.@(jpg|jpeg)" "!**/*.svg" \
+		"!**/*.png" "!**/*.gif" "!**/*.bmp" "!**/*.ico" "!**/*.webp" \
+		"!**/example/" "!**/examples/" "!**/test/" "!**/doc/" \
+		"**/*.map" "**/*.map.js" "**/*.ts" "**/*.tsx" "**/*.cts" "**/*.mts" \
 		"**/.nvmrc" "**/.c8rc.json" "**/.taprc" "**/.airtap.yml" "**/.husky/" \
-		"**/.runkit_example.js" "**/.gitkeep" "**/.nojekyll" \
+		"**/.runkit_example.js" "**/.gitkeep" "**/.nojekyll" "**/@types/**" \
 		"**/esm-debug/" "**/esm2015/" "**/esm5/" "**/*.esm.*" \
 		"**/.hidden" "**/.nojekyll" "**/.??*.json" "**/*.esm5.*" "**/esm5.*"
 endef
