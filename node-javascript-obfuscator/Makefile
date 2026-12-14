@@ -6,12 +6,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NPM_NAME:=javascript-obfuscator
 PKG_NAME:=node-$(PKG_NPM_NAME)
-PKG_VERSION:=5.11.0
-PKG_RELEASE:=2
+PKG_VERSION:=5.12.0
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
-PKG_HASH:=f2400ff794072fe3eb24b7111d7cb6d7f73519d4b3c2807345d2a6416c33cb3c
+PKG_HASH:=dbb3569765fb51730515b05a729f8e52bfe923146d99bf33715fbfa0911978b3
 
 PKG_MAINTAINER:=Zbynek Kocur <zbynek.kocur@fel.cvut.cz>
 PKG_LICENSE:=BSD-2-Clause
