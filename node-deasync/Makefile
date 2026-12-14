@@ -6,12 +6,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NPM_NAME:=deasync
 PKG_NAME:=node-$(PKG_NPM_NAME)
-PKG_VERSION:=0.1.32
+PKG_VERSION:=0.1.33
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
-PKG_HASH:=1beaf8fc3e5adfd23db851e4b1cf760b1d870b74b5102d65facc1e6fd807a608
+PKG_HASH:=e3c2b7295510ec02c4725bcbd2a778742e97fa0cedaeba460dcbd1a49afbcac7
 
 PKG_MAINTAINER:=Hirokazu MORIKAWA <morikw2@gmail.com>
 PKG_LICENSE:=MIT
