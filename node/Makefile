@@ -49,8 +49,15 @@ PKG_BUILD_PARALLEL:=1
 PKG_INSTALL:=1
 PKG_ASLR_PIE:=0
 
+# The Rust code is a static library inside ...
+RUST_PREFER_DYNAMIC:=0
+
 include $(INCLUDE_DIR)/host-build.mk
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/rust-package.mk
+
+PKG_BUILD_DEPENDS+=$(if $(CONFIG_NODEJS_26),$(RUST_PKG_BUILD_DEPENDS))
+PKG_CONFIG_DEPENDS+=$(RUST_PKG_CONFIG_DEPENDS) CONFIG_NODEJS_26
 
 define Package/node
   SECTION:=lang
@@ -59,6 +66,7 @@ define Package/node
   TITLE:=Node.js is a platform built on Chrome's JavaScript runtime
   URL:=https://nodejs.org/
   DEPENDS:=@HAS_FPU @(i386||x86_64||arm||aarch64||riscv64) \
+	   $(if $(CONFIG_NODEJS_26),$(RUST_ARCH_DEPENDS)) \
 	   +libstdcpp +libopenssl +zlib +libnghttp2 \
 	   +libcares +libatomic +NODEJS_ICU_SYSTEM:icu +NODEJS_ICU_SYSTEM:icu-full-data
   ABI_VERSION:=$(NODE_MODULE_VERSION)
@@ -173,7 +181,8 @@ CONFIGURE_VARS:= \
 	CC="$(TARGET_CC) $(TARGET_OPTIMIZATION)" \
 	CXX="$(TARGET_CXX) $(TARGET_OPTIMIZATION)" \
 	CC_host="$(HOSTCC) $(FORCE_32BIT)" \
-	CXX_host="$(HOSTCXX) $(FORCE_32BIT)"
+	CXX_host="$(HOSTCXX) $(FORCE_32BIT)" \
+	$(CARGO_PKG_VARS)
 
 CONFIGURE_ARGS:= \
 	--dest-cpu=$(NODEJS_CPU) \
@@ -183,7 +192,7 @@ CONFIGURE_ARGS:= \
 	--shared-openssl \
 	--shared-nghttp2 \
 	--shared-cares \
-	$(if $(CONFIG_NODEJS_26),--v8-disable-temporal-support) \
+	$(if $(CONFIG_NODEJS_26),--v8-enable-temporal-support) \
 	$(if $(CONFIG_NODEJS_26),$(if $(CONFIG_ARCH_64BIT),,--without-ffi)) \
 	--with-intl=$(if $(CONFIG_NODEJS_ICU_SMALL),small-icu,$(if $(CONFIG_NODEJS_ICU_SYSTEM),system-icu,$(if $(CONFIG_NODEJS_FULL_ICU),full-icu,none))) \
 	$(if $(findstring +neon",$(CONFIG_CPU_TYPE)),--with-arm-fpu=neon) \
@@ -200,11 +209,24 @@ HOST_CONFIGURE_VARS:=
 HOST_CONFIGURE_ARGS:= \
 	--dest-os=$(if $(findstring Darwin,$(HOST_OS)),mac,linux) \
 	--with-intl=small-icu \
+	$(if $(CONFIG_NODEJS_26),--v8-disable-temporal-support) \
 	--prefix=$(STAGING_DIR_HOSTPKG)
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
+endef
+
+define Build/Compile
+	$(CARGO_PKG_VARS) \
+	RUSTFLAGS="" \
+	RUSTC_WRAPPER="" \
+	RUST_TARGET_WRAPPER_FLAGS="" \
+	RUSTC_BOOTSTRAP=1 \
+	CARGO_TARGET_$(subst -,_,$(call toupper,$(RUSTC_TARGET_ARCH)))_RUSTFLAGS="$(CARGO_RUSTFLAGS) -Zlocation-detail=none -Zfmt-debug=shallow -Zunstable-options -Cpanic=immediate-abort" \
+	CARGO_TARGET_$(subst -,_,$(call toupper,$(RUSTC_HOST_ARCH)))_LINKER="$(HOSTCC_NOCACHE)" \
+	env -u RUSTFLAGS -u RUSTC_WRAPPER -u RUST_TARGET_WRAPPER_FLAGS \
+	$(call Build/Compile/Default)
 endef
 
 define Package/node/install
@@ -263,6 +285,10 @@ define Host/Install
 endef
 
 else
+define Host/Compile
+       $(call Host/Compile/Default)
+endef
+
 define Host/Install
 	rm -f $(1)/bin/npm
 	rm -f $(1)/bin/npx
