@@ -37,7 +37,7 @@ define Package/pnpm
   CATEGORY:=Languages
   TITLE:=Fast, disk space efficient package manager (v12)
   URL:=https://github.com/pnpm/pnpm
-  DEPENDS:=$(RUST_ARCH_DEPENDS)
+  DEPENDS:=@ARCH_64BIT $(RUST_ARCH_DEPENDS)
   CONFLICTS:=node-pnpm
   PROVIDES:=node-pnpm
 endef
