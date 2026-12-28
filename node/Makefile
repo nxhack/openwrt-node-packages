@@ -49,15 +49,19 @@ PKG_BUILD_PARALLEL:=1
 PKG_INSTALL:=1
 PKG_ASLR_PIE:=0
 
-# The Rust code is a static library inside ...
-RUST_PREFER_DYNAMIC:=0
-
 include $(INCLUDE_DIR)/host-build.mk
 include $(INCLUDE_DIR)/package.mk
-include $(INCLUDE_DIR)/rust-package.mk
 
-PKG_BUILD_DEPENDS+=$(if $(CONFIG_NODEJS_26),$(RUST_PKG_BUILD_DEPENDS))
+ifeq ($(CONFIG_NODEJS_26),y)
+ifeq ($(CONFIG_ARCH_64BIT),y)
+# Rust Configuration
+RUST_PREFER_DYNAMIC:=0
+include $(INCLUDE_DIR)/rust-package.mk
+PKG_BUILD_DEPENDS+=$(RUST_PKG_BUILD_DEPENDS)
 PKG_CONFIG_DEPENDS+=$(RUST_PKG_CONFIG_DEPENDS) CONFIG_NODEJS_26
+endif
+endif
+PKG_CONFIG_DEPENDS+=CONFIG_NODEJS_26
 
 define Package/node
   SECTION:=lang
@@ -66,7 +70,7 @@ define Package/node
   TITLE:=Node.js is a platform built on Chrome's JavaScript runtime
   URL:=https://nodejs.org/
   DEPENDS:=@HAS_FPU @(i386||x86_64||arm||aarch64||riscv64) \
-	   $(if $(CONFIG_NODEJS_26),$(RUST_ARCH_DEPENDS)) \
+	   $(if $(CONFIG_NODEJS_26),$(if $(CONFIG_ARCH_64BIT),$(RUST_ARCH_DEPENDS))) \
 	   +libstdcpp +libopenssl +zlib +libnghttp2 \
 	   +libcares +libatomic +NODEJS_ICU_SYSTEM:icu +NODEJS_ICU_SYSTEM:icu-full-data
   ABI_VERSION:=$(NODE_MODULE_VERSION)
@@ -192,7 +196,7 @@ CONFIGURE_ARGS:= \
 	--shared-openssl \
 	--shared-nghttp2 \
 	--shared-cares \
-	$(if $(CONFIG_NODEJS_26),--v8-enable-temporal-support) \
+	$(if $(CONFIG_NODEJS_26),$(if $(CONFIG_ARCH_64BIT),--v8-enable-temporal-support,--v8-disable-temporal-support)) \
 	$(if $(CONFIG_NODEJS_26),$(if $(CONFIG_ARCH_64BIT),,--without-ffi)) \
 	--with-intl=$(if $(CONFIG_NODEJS_ICU_SMALL),small-icu,$(if $(CONFIG_NODEJS_ICU_SYSTEM),system-icu,$(if $(CONFIG_NODEJS_FULL_ICU),full-icu,none))) \
 	$(if $(findstring +neon",$(CONFIG_CPU_TYPE)),--with-arm-fpu=neon) \
@@ -217,6 +221,8 @@ define Build/InstallDev
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
 endef
 
+ifeq ($(CONFIG_NODEJS_26),y)
+  ifeq ($(CONFIG_ARCH_64BIT),y)
 define Build/Compile
 	$(CARGO_PKG_VARS) \
 	RUSTFLAGS="" \
@@ -228,6 +234,16 @@ define Build/Compile
 	env -u RUSTFLAGS -u RUSTC_WRAPPER -u RUST_TARGET_WRAPPER_FLAGS \
 	$(call Build/Compile/Default)
 endef
+  else
+define Build/Compile
+	$(call Build/Compile/Default)
+endef
+  endif
+else
+define Build/Compile
+	$(call Build/Compile/Default)
+endef
+endif
 
 define Package/node/install
 	$(INSTALL_DIR) $(1)/usr/bin
