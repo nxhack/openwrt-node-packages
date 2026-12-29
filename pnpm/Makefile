@@ -49,7 +49,7 @@ endef
 define Build/Compile
 	cd $(PKG_BUILD_DIR)/pnpm && \
 	$(CARGO_PKG_VARS) \
-	cargo build --release --locked --target $(RUSTC_TARGET_ARCH) -p pnpm-cli
+	cargo build --release --locked $(filter -j%,$(MAKE_J)) --target $(RUSTC_TARGET_ARCH) -p pnpm-cli
 endef
 
 define Package/pnpm/install
@@ -62,7 +62,7 @@ define Host/Compile
 	RUSTC="$(STAGING_DIR_HOST)/bin/rustc" \
 	CARGO_HOME="$(STAGING_DIR_HOSTPKG)/cargo" \
 	CARGO_PROFILE_RELEASE_LTO=false \
-	$(STAGING_DIR_HOST)/bin/cargo build --release --locked $(HOST_JOBS) -p pnpm-cli
+	$(STAGING_DIR_HOST)/bin/cargo build --release --locked $(filter -j%,$(HOST_JOBS)) -p pnpm-cli
 endef
 
 define Host/Install
