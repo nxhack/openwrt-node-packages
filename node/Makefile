@@ -212,7 +212,7 @@ CONFIGURE_ARGS:= \
 HOST_CONFIGURE_VARS:=
 HOST_CONFIGURE_ARGS:= \
 	--dest-os=$(if $(findstring Darwin,$(HOST_OS)),mac,linux) \
-	--with-intl=small-icu \
+	--with-intl=none \
 	$(if $(CONFIG_NODEJS_26),--v8-disable-temporal-support) \
 	--prefix=$(STAGING_DIR_HOSTPKG)
 
